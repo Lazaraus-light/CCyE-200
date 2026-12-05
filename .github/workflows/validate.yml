@@ -53,7 +53,7 @@ jobs:
           NEXT: ${{ steps.version.outputs.next }}
         run: sh tools/preview-pdf.sh dist/CCyE-200.md dist/CCyE-200-preview.pdf "${NEXT:-0.0.0}-preview" "$(date -u +%F)"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ccye-200-preview
           path: dist/

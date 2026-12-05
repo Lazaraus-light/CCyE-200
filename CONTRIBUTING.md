@@ -18,10 +18,26 @@ For a vulnerability in the tools or workflows, follow [SECURITY.md](SECURITY.md)
 
 ## How a change gets released
 
-1. Make your change on a branch and open a pull request to `main`.
-2. Add **exactly one** release label to the pull request (see the table below).
-3. `validate.yml` runs on the pull request. It checks the label, the dictionary and the build.
-4. When the pull request is merged, `release.yml` calculates the next issue number from the latest tag and the label. It builds the document and publishes a GitHub release called "CCyE-200, Issue x.y.z".
+Every change follows the same path: **issue → branch → pull request → `main`**.
+
+1. Open an issue (or use an existing one).
+2. Make your change on a branch. Name it after the issue, for example `42-access-control` (the "Create a branch" link on the issue does this for you).
+3. Open a pull request to `main`. Write `Closes #<issue number>` in the description.
+4. Add **exactly one** release label to the pull request (see the table below).
+5. The checks run on the pull request: `test` (the tools), `validate` (the dictionary, the label and the build) and `linked-issue` (the pull request closes an issue).
+6. A maintainer reviews the pull request. It can be merged when all checks pass and a code owner has approved it.
+7. When the pull request is merged, `release.yml` calculates the next issue number from the latest tag and the label. It builds the document and publishes a GitHub release called "CCyE-200, Issue x.y.z".
+
+### Rules for `main`
+
+`main` is protected by two rulesets (in [`.github/rulesets/`](.github/rulesets/), applied with `tools/setup-rulesets.sh`):
+
+- **No direct pushes.** Every change reaches `main` through a pull request.
+- **No force pushes**, and `main` cannot be deleted. Nobody can bypass this, not even an admin.
+- **Checks must pass:** `test`, `validate` and `linked-issue`, on a branch that is up to date with `main`.
+- **Review:** one approval from a code owner. A new push dismisses earlier approvals, and every review thread must be resolved. Repository admins can merge their own pull requests without an approval, but the checks still apply.
+
+Dependabot pull requests do not need an issue.
 
 No commit changes a version number by hand. The version comes only from git tags (`v0.1.0`, `v0.1.1`, …).
 

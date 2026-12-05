@@ -2,6 +2,7 @@
 
 <!-- What does this pull request change, and why? One or two sentences. -->
 
+<!-- Required: the pull request must close an issue. The linked-issue check fails without it. -->
 Closes #
 
 ## Type of change

@@ -1,0 +1,42 @@
+name: Pull request policy
+
+# Every change follows: issue -> branch -> pull request -> main.
+# This check fails when a pull request does not close an issue.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+# The job name "linked-issue" is a required status check for main
+# (see .github/rulesets/). Rename it there too if you rename it here.
+jobs:
+  linked-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that the pull request closes an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          if [ "$AUTHOR" = "dependabot[bot]" ]; then
+            echo "Dependency update by Dependabot. No issue needed."
+            exit 0
+          fi
+          count="$(gh api graphql \
+            -f query='query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$n){closingIssuesReferences(first:1){totalCount}}}}' \
+            -f owner="$OWNER" -f repo="$REPO" -F n="$NUMBER" \
+            --jq '.data.repository.pullRequest.closingIssuesReferences.totalCount')"
+          if [ "$count" -eq 0 ]; then
+            echo "::error::This pull request does not close an issue. Open an issue first, then write 'Closes #<number>' in the description (or link the issue under Development)."
+            exit 1
+          fi
+          echo "The pull request closes $count issue(s)."

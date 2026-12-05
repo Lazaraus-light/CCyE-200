@@ -1,0 +1,75 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Find the release label of the merged pull request
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          labels="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '[.[0].labels[].name] | join(",")' 2>/dev/null || true)"
+          if [ -z "$labels" ]; then
+            echo "::notice::No merged pull request with labels for this commit. No release."
+            exit 0
+          fi
+          latest="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)"
+          next="$(node tools/next-version.mjs "$latest" "$labels")"
+          echo "next=$next" >> "$GITHUB_OUTPUT"
+
+      - name: Test, check and build
+        if: steps.version.outputs.next != ''
+        env:
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          npm test
+          npm run validate
+          npm run build -- --version "$NEXT" --date "$(date -u +%F)"
+
+      - name: Install Pandoc for the interim PDF
+        if: steps.version.outputs.next != ''
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pandoc texlive-xetex texlive-latex-recommended fonts-dejavu
+
+      - name: Make the PDF
+        if: steps.version.outputs.next != ''
+        env:
+          NEXT: ${{ steps.version.outputs.next }}
+        run: sh tools/preview-pdf.sh dist/CCyE-200.md "dist/CCyE-200-Issue-$NEXT.pdf" "$NEXT" "$(date -u +%F)"
+
+      - name: Publish the release
+        if: steps.version.outputs.next != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          cp dist/CCyE-200.md "dist/CCyE-200-Issue-$NEXT.md"
+          prerelease=""
+          case "$NEXT" in 0.*) prerelease="--prerelease" ;; esac
+          gh release create "v$NEXT" \
+            "dist/CCyE-200-Issue-$NEXT.pdf" \
+            "dist/CCyE-200-Issue-$NEXT.md" \
+            --target "$GITHUB_SHA" \
+            --title "CCyE-200, Issue $NEXT" \
+            --generate-notes \
+            $prerelease

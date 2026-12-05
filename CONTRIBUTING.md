@@ -1,0 +1,52 @@
+# Contributing to CCyE-200
+
+## How a change gets released
+
+1. Make your change on a branch and open a pull request to `main`.
+2. Add **exactly one** release label to the pull request (see the table below).
+3. `validate.yml` runs on the pull request. It checks the label, the dictionary and the build.
+4. When the pull request is merged, `release.yml` calculates the next issue number from the latest tag and the label. It builds the document and publishes a GitHub release called "CCyE-200, Issue x.y.z".
+
+No commit changes a version number by hand. The version comes only from git tags (`v0.1.0`, `v0.1.1`, …).
+
+## Versioning
+
+| Label | Bump | Use it for |
+|---|---|---|
+| `release:patch` | x.y.**z+1** | Minor changes: typos, wording, formatting, new examples |
+| `release:minor` | x.**y+1**.0 | Alterations and restructures: rules reworded or moved, sections reorganised |
+| `release:major` | **x+1**.0.0 | Major changes and additions: new rules, new words, new sections |
+| `release:none` | No release | Changes to the repository only: README, tools, workflows |
+
+**A change to the meaning of a word, or the removal of a word, is always `release:major`.** Such a change can make documents that were written to an earlier issue wrong.
+
+**Issue 0.x:** CCyE-200 stays on 0.x until the first complete issue. Do not use `release:major` while the major number is 0. Use `release:minor` for additions until the maintainers release 1.0.0.
+
+## Spelling
+
+Write all text in British English, with -ise endings (*organisation*, *prioritise*). Use *licence* as a noun and *license* as a verb. Names, titles of publications, identifiers and code keep their own spelling.
+
+## Dictionary entries
+
+Each word has its own file in `dictionary/terms/`. Copy `dictionary/_template.md` to start. The file name is the word in lower case, with `-` in place of spaces (for example `access-control.md`).
+
+The validator (`npm run validate`) enforces these rules:
+
+1. **One word, one entry.** A word can occur in one file only.
+2. **One word, one meaning.** An approved word has exactly one `meaning`.
+3. **One meaning, one word.** Two approved words cannot have the same meaning.
+4. **One part of speech.** An approved word is approved as one part of speech only.
+5. **Every non-approved word points to an approved alternative** that exists in the dictionary.
+6. **Every mapping uses a known relationship:** `equal`, `subset-of`, `superset-of`, `intersects-with` or `not-related`.
+
+## Copyright of source standards
+
+- **ISO/IEC:** give the standard and clause number only. Do not copy ISO/IEC text.
+- **NIST:** NIST publications are generally not subject to copyright in the United States. Give the publication and section.
+- **NIS2:** give the article and paragraph of Directive (EU) 2022/2555.
+
+## The PDF renderer
+
+The PDF is made by a Node.js port of the core of the Report Exporter plugin for Obsidian (MIT licence, by Maxence Haegman). The port is not in the repository yet. Until it is, the release contains the assembled Markdown file and a PDF preview made with Pandoc.
+
+The files in `spec/` use the frontmatter keys of Report Exporter, so a preview in Obsidian matches the release.

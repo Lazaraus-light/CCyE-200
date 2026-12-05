@@ -1,0 +1,59 @@
+name: Validate
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags are needed to calculate the next issue number
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test the tools
+        run: npm test
+
+      - name: Check the dictionary
+        run: npm run validate
+
+      - name: Check the release label
+        id: version
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          latest="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)"
+          next="$(node tools/next-version.mjs "$latest" "$LABELS")"
+          echo "next=$next" >> "$GITHUB_OUTPUT"
+          if [ -n "$next" ]; then
+            echo "Merging this pull request will release **CCyE-200, Issue $next** (latest: ${latest:-none})." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Merging this pull request will not make a release." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Build the document
+        env:
+          NEXT: ${{ steps.version.outputs.next }}
+        run: npm run build -- --version "${NEXT:-0.0.0}-preview"
+
+      - name: Install Pandoc for the interim PDF preview
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pandoc texlive-xetex texlive-latex-recommended fonts-dejavu
+
+      - name: Make the PDF preview
+        env:
+          NEXT: ${{ steps.version.outputs.next }}
+        run: sh tools/preview-pdf.sh dist/CCyE-200.md dist/CCyE-200-preview.pdf "${NEXT:-0.0.0}-preview" "$(date -u +%F)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ccye-200-preview
+          path: dist/

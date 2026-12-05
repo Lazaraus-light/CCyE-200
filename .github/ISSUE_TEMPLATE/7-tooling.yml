@@ -1,0 +1,53 @@
+name: Tooling or workflow problem
+description: A problem with the build, the validator, the PDF or a GitHub workflow.
+title: "[Tooling] "
+labels: ["tooling", "bug", "needs-triage"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Dictionary validator
+        - Build script
+        - PDF output
+        - Validate workflow
+        - Release workflow
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. npm run validate
+        2. …
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or log
+      description: Paste the relevant lines. They are formatted as code.
+      render: shell
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and Node.js version, or a link to the workflow run.

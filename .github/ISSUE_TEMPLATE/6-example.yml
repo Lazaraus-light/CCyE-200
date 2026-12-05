@@ -1,0 +1,57 @@
+name: Submit a real-world example
+description: Give a piece of real cybersecurity text for Annex B (examples before and after) or for a template in Annex A.
+title: "[Example] "
+labels: ["example", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > This issue is public. Remove all names, addresses, hosts, indicators, customer data and other confidential information before you submit. Submit only text that you can share as **TLP:CLEAR**.
+
+  - type: dropdown
+    id: document_type
+    attributes:
+      label: Document type
+      options:
+        - Runbook
+        - Description
+        - Documentation
+        - Policy or requirement
+        - International or cross-national report
+        - Advisory or notification
+        - Risk assessment
+        - Audit or penetration test finding
+        - End-user security guidance
+    validations:
+      required: true
+
+  - type: textarea
+    id: original
+    attributes:
+      label: Original text
+      description: The text as it was written.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problems
+    attributes:
+      label: Problems in the text
+      description: What made it hard to understand, translate or act on? Optional.
+
+  - type: textarea
+    id: rewrite
+    attributes:
+      label: Your rewrite in CCyE-200
+      description: Optional.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The text contains no confidential information, and I can share it as TLP:CLEAR.
+          required: true
+        - label: I have the right to share this text under CC BY 4.0.
+          required: true

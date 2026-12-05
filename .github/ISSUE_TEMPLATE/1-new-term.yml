@@ -1,0 +1,88 @@
+name: Propose a word or defined term
+description: Add a word to the dictionary (Part 2).
+title: "[Dictionary] "
+labels: ["dictionary", "proposal", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Each word in CCyE-200 has **one meaning** and **one part of speech**, and no two words share a meaning.
+        Do not paste text from ISO/IEC standards. Give the standard and clause number only.
+
+  - type: input
+    id: word
+    attributes:
+      label: Word
+      placeholder: incident
+    validations:
+      required: true
+
+  - type: dropdown
+    id: part_of_speech
+    attributes:
+      label: Part of speech
+      options: [noun, verb, adjective, adverb, preposition, conjunction, pronoun, article]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Proposed status
+      options:
+        - Approved, general word
+        - Approved, defined cybersecurity term
+        - Not approved (give an alternative below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: meaning
+    attributes:
+      label: Proposed meaning
+      description: One meaning only, in short, simple sentences. For a word that is not approved, write the approved alternative instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples
+      description: At least one sentence that uses the word correctly, and one that does not.
+      value: |
+        Approved:
+        -
+        Not approved:
+        -
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: How the source standards use this word
+      description: For a defined term. Give references only, for example "ISO/IEC 27000:2018, 3.31", "NIST CSRC glossary", "NIS2 Article 6(6)".
+      placeholder: |
+        ISO/IEC 27000 —
+        NIST —
+        NIS2 —
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why the dictionary needs this word
+      description: Where writers need it, and what goes wrong without it.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the dictionary and the open issues, and this word is not there.
+          required: true
+        - label: No approved word already has this meaning.
+          required: true
+        - label: I did not copy text from an ISO/IEC standard.
+          required: true

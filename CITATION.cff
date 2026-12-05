@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or refer to CCyE-200, please cite it with the issue number that you used."
+title: "CCyE-200 — Controlled Cybersecurity English"
+abstract: >-
+  A controlled language for cybersecurity writing: writing rules and a
+  dictionary in which one word has one meaning, mapped to ISO/IEC 27000,
+  NIST and the NIS2 Directive. Unaffiliated with ASD-STE100, but inspired by its principles.
+type: software
+authors:
+  - name: "The CCyE-200 contributors"
+repository-code: "https://github.com/Lazaraus-light/CCyE-200"
+license: CC-BY-4.0
+keywords:
+  - controlled language
+  - cybersecurity
+  - technical writing
+  - ISO/IEC 27000
+  - NIST
+  - NIS2

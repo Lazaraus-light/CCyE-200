@@ -1,0 +1,7 @@
+# Every change needs review by a maintainer.
+*                   @Lazaraus-light
+
+# Changes that affect every document written to CCyE-200.
+/dictionary/        @Lazaraus-light
+/spec/              @Lazaraus-light
+/.github/workflows/ @Lazaraus-light

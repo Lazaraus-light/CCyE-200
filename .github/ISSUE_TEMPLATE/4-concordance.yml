@@ -1,0 +1,61 @@
+name: Concordance mapping
+description: Add or correct how a defined term relates to ISO/IEC, NIST or NIS2 (Part 3).
+title: "[Concordance] "
+labels: ["concordance", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A mapping changes when a source standard changes. The meaning in CCyE-200 does not.
+        Give references only. **Do not paste ISO/IEC text.**
+
+  - type: input
+    id: term
+    attributes:
+      label: Defined term
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source
+      options:
+        - ISO/IEC 27000 family
+        - NIST
+        - NIS2 Directive
+        - Other (give it below)
+    validations:
+      required: true
+
+  - type: input
+    id: reference
+    attributes:
+      label: Reference
+      description: Publication, edition and clause, section or article.
+      placeholder: ISO/IEC 27000:2018, 3.31
+    validations:
+      required: true
+
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Proposed relationship
+      description: The CCyE-200 term is … the source term.
+      options: [equal, subset-of, superset-of, intersects-with, not-related]
+    validations:
+      required: true
+
+  - type: input
+    id: current
+    attributes:
+      label: Current relationship
+      description: Leave empty for a new mapping.
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason
+      description: Why the relationship is this one. Give a case that is in one meaning and not in the other, if there is one.
+    validations:
+      required: true

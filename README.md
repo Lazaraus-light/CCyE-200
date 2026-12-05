@@ -54,17 +54,16 @@ sh tools/preview-pdf.sh dist/CCyE-200.md dist/CCyE-200.pdf 0.0.0-dev "$(date -u 
 
 ## First-time setup on GitHub
 
-1. Create the four release labels:
+1. Create all labels (release labels, issue types and triage). The script is safe to run again:
 
    ```sh
-   gh label create release:patch --color 0E8A16 --description "Typos, wording, examples"
-   gh label create release:minor --color FBCA04 --description "Alterations and restructures"
-   gh label create release:major --color B60205 --description "Major changes and additions"
-   gh label create release:none  --color CCCCCC --description "No release"
+   sh tools/setup-labels.sh
    ```
 
 2. Under **Settings → Actions → General → Workflow permissions**, allow read and write permissions, so that the release workflow can publish releases.
 3. Publish the first issue: under **Actions → Release → Run workflow**, choose `minor`. The workflow publishes **CCyE-200, Issue 0.1.0**. After that, every release comes from a merged pull request with a release label.
+4. Under **Settings → Code security**, turn on **Private vulnerability reporting** (see [SECURITY.md](SECURITY.md)).
+5. Under **Settings → Rules → Rulesets**, protect `main`: require a pull request and the **validate** status check before merging. Then a release can only come from a reviewed pull request.
 
 ## Versions and releases
 

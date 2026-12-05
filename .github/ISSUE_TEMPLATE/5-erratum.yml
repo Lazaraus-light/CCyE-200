@@ -1,0 +1,33 @@
+name: Error in the text
+description: A typo, an unclear sentence, a broken reference or a formatting error in a published issue.
+title: "[Erratum] "
+labels: ["erratum", "needs-triage"]
+body:
+  - type: input
+    id: issue
+    attributes:
+      label: Issue of CCyE-200
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Section, rule number or page.
+      placeholder: Part 1, Section 7
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction

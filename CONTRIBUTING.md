@@ -1,5 +1,21 @@
 # Contributing to CCyE-200
 
+## Start with an issue
+
+Open an issue before you write a large change. Each type of proposal has its own form:
+
+| Form | Use it for |
+|---|---|
+| Propose a word or defined term | A new entry in the dictionary (Part 2) |
+| Change or remove a meaning | A change to an existing entry. This is the most serious type of change. |
+| Propose or change a writing rule | A rule in Part 1 |
+| Concordance mapping | How a defined term relates to ISO/IEC, NIST or NIS2 (Part 3) |
+| Error in the text | A typo, an unclear sentence or a broken reference |
+| Submit a real-world example | Text for the examples in Annex B or the templates in Annex A |
+| Tooling or workflow problem | The build, the validator, the PDF or a workflow |
+
+For a vulnerability in the tools or workflows, follow [SECURITY.md](SECURITY.md). Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## How a change gets released
 
 1. Make your change on a branch and open a pull request to `main`.

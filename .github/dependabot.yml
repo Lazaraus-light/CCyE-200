@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Keep the actions in the workflows up to date.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels: ["tooling", "release:none"]
+
+  # For the PDF renderer, when it adds npm dependencies.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    labels: ["tooling", "release:none"]

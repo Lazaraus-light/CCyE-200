@@ -46,7 +46,7 @@ jobs:
         run: npm run build -- --version "${NEXT:-0.0.0}-preview"
 
       - name: Install Pandoc for the interim PDF preview
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pandoc texlive-xetex texlive-latex-recommended fonts-dejavu
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pandoc texlive-xetex texlive-latex-recommended texlive-fonts-recommended lmodern fonts-dejavu-core
 
       - name: Make the PDF preview
         env:

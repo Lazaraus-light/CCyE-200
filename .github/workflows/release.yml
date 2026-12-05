@@ -3,6 +3,13 @@ name: Release
 on:
   push:
     branches: [main]
+  workflow_dispatch: # manual release, for example the first issue
+    inputs:
+      bump:
+        description: Type of release
+        type: choice
+        options: [minor, patch, major]
+        default: minor
 
 permissions:
   contents: write
@@ -28,8 +35,13 @@ jobs:
         id: version
         env:
           GH_TOKEN: ${{ github.token }}
+          BUMP: ${{ inputs.bump }}
         run: |
-          labels="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '[.[0].labels[].name] | join(",")' 2>/dev/null || true)"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            labels="release:$BUMP"
+          else
+            labels="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '[.[0].labels[].name] | join(",")' 2>/dev/null || true)"
+          fi
           if [ -z "$labels" ]; then
             echo "::notice::No merged pull request with labels for this commit. No release."
             exit 0

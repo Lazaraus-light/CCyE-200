@@ -64,7 +64,7 @@ sh tools/preview-pdf.sh dist/CCyE-200.md dist/CCyE-200.pdf 0.0.0-dev "$(date -u 
    ```
 
 2. Under **Settings → Actions → General → Workflow permissions**, allow read and write permissions, so that the release workflow can publish releases.
-3. Push the first content on a branch, open a pull request with the label `release:minor` and merge it. The release workflow then publishes **CCyE-200, Issue 0.1.0**.
+3. Publish the first issue: under **Actions → Release → Run workflow**, choose `minor`. The workflow publishes **CCyE-200, Issue 0.1.0**. After that, every release comes from a merged pull request with a release label.
 
 ## Versions and releases
 
